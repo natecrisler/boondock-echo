@@ -171,23 +171,15 @@ void init_file_system()
     {
         Serial.println("initializing file system");
         SD_MMC.mkdir("/system");
+        // SELF-HOSTED VERSION: No hardcoded WiFi credentials
+        // Configure WiFi via network_config.json on SD card instead
         if (!WiFi.isConnected())
         {
-
-            WiFi.begin("AAA", "608980608980");
-            for (int j = 0; j < 5; j++)
-            {
-                // If connected to the network, set the result to true and break out of the loop
-                if (WiFi.status() == WL_CONNECTED)
-                {
-                    Serial.print("Connected to Boondock WiFi Portal");
-                    Serial.println(WiFi.SSID());
-
-                    break;
-                }
-                delay(500); // Wait for 500 milliseconds
-            }
-
+            Serial.println("WiFi not connected. Please configure network_config.json on SD card.");
+            Serial.println("System files will not be downloaded until WiFi is configured.");
+        }
+        else
+        {
             download_cdn_files();
         }
 

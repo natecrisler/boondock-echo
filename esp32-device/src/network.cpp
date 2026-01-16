@@ -836,7 +836,7 @@ void network_task_execute(void *parameter)
         {
             save_boondock_config();
             save_network_config();
-            shouldsaveConfig == false;
+            shouldsaveConfig = false;  // FIXED: was using comparison operator instead of assignment
         }
     }
 }

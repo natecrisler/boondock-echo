@@ -71,59 +71,20 @@ void setup()
         shutDownAudioKit(true);
     }
 
-    // Ask user to setup Wifi only when it is not registered
-    if (strcmp(boondock_network_config.ssid, "") == 0 && strcmp(boondock_config.dock.license, "0000-0000") != 0)
+    // ============================================================================
+    // SELF-HOSTED VERSION: Registration checks removed
+    // ============================================================================
+    // This self-hosted version does not require cloud registration or licensing.
+    // The device will operate independently using your local infrastructure.
+    // Original registration code has been removed for unrestricted operation.
+    // ============================================================================
+
+    // Optional: Warn user if WiFi is not configured
+    if (strcmp(boondock_network_config.ssid, "") == 0)
     {
-        for (int i = 0; i < 3; i++)
-        {
-            playAudio("/system/B00.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-            delay(30000);
-        }
-        shutDownAudioKit(true);
-    }
-
-    // Check if Boondock echo is registered
-    if (boondock_config.dock.user_id == 0 && strcmp(boondock_config.dock.license, "0000-0000") != 0)
-    {
-        isRegistered = (boondock_config.dock.user_id != 0);
-        playAudio("/system/B01.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-        delay(1000);
-        for (int i = 0; i < 2; i++)
-        {
-            isRegistered = (boondock_config.dock.user_id != 0);
-            if (isRegistered)
-                break;
-            playAudio("/system/B02.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-            vTaskDelay(1000);
-            playAudio("/system/B04.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-
-            String code = boondock_config.dock.license;
-            playLicenseCode(code);
-            vTaskDelay(1000);
-            playAudio("/system/B04B.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-            playLicenseCode(code);
-            playAudio("/system/B04C.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-            playLicenseCode(code);
-            // Loop to check if it is registered
-            for (int j = 0; j < 30; j++)
-            {
-                isRegistered = (boondock_config.dock.user_id != 0);
-
-                if (isRegistered)
-                {
-                    playAudio("/system/B03.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
-                    save_boondock_config();
-                    break;
-                    vTaskDelay(1000);
-                }
-                else
-                {
-                    vTaskDelay(1000);
-                    beep(250, 250, 1, true);
-                }
-            }
-        }
-        shutDownAudioKit(true);
+        Serial.println("WARNING: WiFi not configured. Please set up network_config.json on SD card.");
+        playAudio("/system/B00.wav", DEFAULT_AUDIO_ALERTS_VOLUME);
+        delay(2000);
     }
 
     if (String(SW_VERSION) == "0.0.0")

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boondock Echo - Self-Hosted Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎙️ Boondock Echo Dashboard</h1>
+            <p class="subtitle">Self-Hosted Audio Recording System</p>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalRecordings">-</h3>
+                <p>Total Recordings</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalSize">-</h3>
+                <p>Storage Used</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="deviceCount">-</h3>
+                <p>Devices</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="lastUpload">-</h3>
+                <p>Last Upload</p>
+            </div>
+        </section>
+
+        <section class="controls">
+            <button onclick="refreshRecordings()" class="btn-primary">🔄 Refresh</button>
+            <input type="text" id="searchBox" placeholder="Search recordings..." oninput="filterRecordings()">
+        </section>
+
+        <section class="recordings">
+            <h2>Recordings</h2>
+            <div id="recordingsList" class="recordings-grid">
+                <p class="loading">Loading recordings...</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Boondock Echo - Self-Hosted Edition | <a href="https://github.com/Boondock-Echo/boondock-echo">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

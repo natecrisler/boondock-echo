@@ -21,21 +21,41 @@ bool sdCardAvailable = false;
 bool networkAvailable = false;
 
  
-char mqtt_server[] = "yourmqttserver.com";
-char mqttUser[] = "mqttuser";
-char mqttPassword[] = "mqttpassword";
+// ============================================================================
+// SELF-HOSTED CONFIGURATION
+// ============================================================================
+// Configure these values to point to your local server infrastructure
+//
+// Option 1: Use .local domain (mDNS/Bonjour)
+//   BOONDOCK_DOMAIN = "boondock.local"
+//
+// Option 2: Use direct IP address
+//   BOONDOCK_DOMAIN = "192.168.1.100"
+//   MQTT_SUB_DOMAIN = ""
+//   CDN_SUB_DOMAIN = ""
+//
+// Option 3: Use hostname
+//   BOONDOCK_DOMAIN = "your-server-hostname"
+//
+// The device will construct URLs like: http://cdn.boondock.local/system/...
+// Make sure your Docker Compose stack is accessible at these addresses
+// ============================================================================
+
+char mqtt_server[] = "boondock.local";      // MQTT broker address
+char mqttUser[] = "";                        // Leave empty if no auth
+char mqttPassword[] = "";                    // Leave empty if no auth
 char mqttClientID[30];
 
-char BOONDOCK_DOMAIN[] = "website.com";
-char MQTT_SUB_DOMAIN[] = "mqtt.";
-char CDN_SUB_DOMAIN[] = "cdn.";
-char WEB_SUB_DOMAIN[] = "www.";
+char BOONDOCK_DOMAIN[] = "boondock.local";   // Base domain for all services
+char MQTT_SUB_DOMAIN[] = "";                 // Empty = direct connection
+char CDN_SUB_DOMAIN[] = "";                  // Empty = direct connection
+char WEB_SUB_DOMAIN[] = "";
 // URL's
 char FIRMWARE_URL[] = "/fw/u_";
 char CDN_LOCATION[] = "/system/";
 char CDN_SYSTEM_URL[] = "/system/systemfiles.txt";
 
-char UPLOAD_URL[] = "/upload.php";
+char UPLOAD_URL[] = "/upload1.php";  // Matches self-hosted upload API endpoint
 
 bool config_mode = false;
 bool shouldReboot = false;

@@ -39,7 +39,7 @@ void processCommand(String cmd, String param)
         }
         else
         {
-            boondock_config.dock.record_line_in = false;
+            boondock_config.dock.upload_line_in = false;  // FIXED: was setting wrong variable
             //   sendMQTTEvent("I52", "1");
         }
     }
@@ -52,7 +52,7 @@ void processCommand(String cmd, String param)
         }
         else
         {
-            boondock_config.dock.record_line_in = false;
+            boondock_config.dock.upload_ptt_recording = false;  // FIXED: was setting wrong variable
             /// sendMQTTEvent("I56", "1");
         }
     }
@@ -284,33 +284,33 @@ void processCommand(String cmd, String param)
     }
     else if (cmd == "dock_name" || cmd == "name")
     {
-        strlcpy(boondock_config.dock.name, param.c_str(), param.length());
+        strlcpy(boondock_config.dock.name, param.c_str(), sizeof(boondock_config.dock.name));
         //   sendMQTTEvent("I27", String(boondock_config.dock.name));
         shouldsaveConfig = true;
     }
     else if (cmd == "wifi_ssid")
     {
-        strlcpy(boondock_network_config.ssid, param.c_str(), param.length());
+        strlcpy(boondock_network_config.ssid, param.c_str(), sizeof(boondock_network_config.ssid));
     }
     else if (cmd == "wifi_password")
     {
-        strlcpy(boondock_network_config.password, param.c_str(), param.length());
+        strlcpy(boondock_network_config.password, param.c_str(), sizeof(boondock_network_config.password));
     }
     else if (cmd == "wifi1_ssid")
     {
-        strlcpy(boondock_network_config.ssid1, param.c_str(), param.length());
+        strlcpy(boondock_network_config.ssid1, param.c_str(), sizeof(boondock_network_config.ssid1));
     }
     else if (cmd == "wifi1_password")
     {
-        strlcpy(boondock_network_config.password1, param.c_str(), param.length());
+        strlcpy(boondock_network_config.password1, param.c_str(), sizeof(boondock_network_config.password1));
     }
     else if (cmd == "wifi2_ssid")
     {
-        strlcpy(boondock_network_config.ssid2, param.c_str(), param.length());
+        strlcpy(boondock_network_config.ssid2, param.c_str(), sizeof(boondock_network_config.ssid2));
     }
     else if (cmd == "wifi2_password")
     {
-        strlcpy(boondock_network_config.password2, param.c_str(), param.length());
+        strlcpy(boondock_network_config.password2, param.c_str(), sizeof(boondock_network_config.password2));
     }
     else if (cmd == "useStatic")
     {
@@ -318,23 +318,23 @@ void processCommand(String cmd, String param)
     }
     else if (cmd == "ip")
     {
-        strlcpy(boondock_network_config.ip, param.c_str(), param.length());
+        strlcpy(boondock_network_config.ip, param.c_str(), sizeof(boondock_network_config.ip));
     }
     else if (cmd == "gateway")
     {
-        strlcpy(boondock_network_config.gateway, param.c_str(), param.length());
+        strlcpy(boondock_network_config.gateway, param.c_str(), sizeof(boondock_network_config.gateway));
     }
     else if (cmd == "subnet")
     {
-        strlcpy(boondock_network_config.subnet, param.c_str(), param.length());
+        strlcpy(boondock_network_config.subnet, param.c_str(), sizeof(boondock_network_config.subnet));
     }
     else if (cmd == "primaryDNS")
     {
-        strlcpy(boondock_network_config.primaryDNS, param.c_str(), param.length());
+        strlcpy(boondock_network_config.primaryDNS, param.c_str(), sizeof(boondock_network_config.primaryDNS));
     }
     else if (cmd == "secondaryDNS")
     {
-        strlcpy(boondock_network_config.secondaryDNS, param.c_str(), param.length());
+        strlcpy(boondock_network_config.secondaryDNS, param.c_str(), sizeof(boondock_network_config.secondaryDNS));
     }
     else
     {
